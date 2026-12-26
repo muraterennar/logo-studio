@@ -1,5 +1,7 @@
 # Logo Studio
 
+**English** | [Türkçe](README.tr.md) | [Deutsch](README.de.md)
+
 A desktop app and an MCP server for designing logos with the AI model you
 already use. You fill in a brief; an AI draws several concepts as clean SVG,
 checks its own renders, and you review them on real surfaces before exporting
