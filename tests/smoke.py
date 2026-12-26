@@ -29,6 +29,9 @@ def main():
         check(set(strings) == base, "language %r has the same %d keys as the default" % (code, len(base)))
         check(all(str(v).strip() for v in strings.values()), "language %r has no empty text" % code)
 
+    for name in ("icon.svg", "icon.png", "icon.ico"):
+        check((ROOT / "studio" / name).stat().st_size > 0, "app icon %s is present" % name)
+
     import studio
     check(studio.slugify("Çağrı Kahve") == "cagri-kahve", "slug strips Turkish accents")
     check(studio.slugify("Straße Café") == "strasse-cafe", "slug handles ß and é")
@@ -47,7 +50,7 @@ def main():
                 msg["params"] = params
             proc.stdin.write((json.dumps(msg) + "\n").encode())
             proc.stdin.flush()
-            return json.loads(proc.stdout.readline())
+            return json.loads(proc.stdout.readline().decode("utf-8"))
 
         def call(tool, **args):
             r = rpc("tools/call", {"name": tool, "arguments": args})["result"]

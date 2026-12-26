@@ -9,8 +9,10 @@ keys missing from a block fall back to the default language.
 import json
 from pathlib import Path
 
+import paths
+
 LANG_FILE = Path(__file__).resolve().parent.parent / "studio" / "lang.json"
-SETTINGS_FILE = Path.home() / "Library" / "Application Support" / "LogoStudio" / "settings.json"
+SETTINGS_FILE = paths.data_dir() / "settings.json"
 # Who does the drawing: "mcp" = any AI app connected over MCP (nothing is started from here),
 # "claude" = Claude Code started by the app, "custom" = another command-line agent.
 ENGINES = ("mcp", "claude", "custom")

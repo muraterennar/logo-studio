@@ -22,12 +22,13 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PROTOCOL_OUT = sys.stdout          # the protocol owns stdout...
+PROTOCOL_OUT = sys.stdout.buffer   # the protocol owns stdout (as UTF-8 bytes, whatever the console is)...
 sys.stdout = sys.stderr            # ...so nothing else may print there
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import i18n     # noqa: E402
+import paths    # noqa: E402
 import preview  # noqa: E402
 import studio   # noqa: E402
 import usage    # noqa: E402
@@ -64,7 +65,7 @@ BRIEF_CHOICES = {
 }
 # The font and export scripts need fontTools. The desktop installer puts it in the app's own
 # Python environment; use that one when it exists, so a bare system Python is enough here.
-_APP_PY = Path.home() / "Library" / "Application Support" / "LogoStudio" / "venv" / "bin" / "python"
+_APP_PY = paths.app_python()
 
 
 def _python_with_fonttools():
@@ -436,6 +437,9 @@ def t_open(a):
     if sys.platform == "darwin" and app.exists():
         subprocess.Popen(["open", str(app)])
         return text("Opened Logo Studio.")
+    if sys.platform != "darwin" and paths.app_python().exists():
+        subprocess.Popen([str(paths.app_python()), str(HERE / "studio_app.py")])
+        return text("Opened Logo Studio.")
     return text("The desktop app is not installed. Install it with: python3 %s" % (HERE / "install_desktop.py"))
 
 
@@ -576,8 +580,8 @@ def handle(msg):
 
 
 def main():
-    for line in sys.stdin:
-        line = line.strip()
+    for raw in sys.stdin.buffer:
+        line = raw.decode("utf-8", "replace").strip()
         if not line:
             continue
         try:
@@ -587,7 +591,7 @@ def main():
         else:
             reply = handle(msg) if isinstance(msg, dict) else None
         if reply is not None:
-            PROTOCOL_OUT.write(json.dumps(reply, ensure_ascii=False) + "\n")
+            PROTOCOL_OUT.write((json.dumps(reply, ensure_ascii=False) + "\n").encode("utf-8"))
             PROTOCOL_OUT.flush()
 
 

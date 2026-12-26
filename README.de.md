@@ -1,5 +1,12 @@
 # Logo Studio
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo.svg" alt="Logo Studio" width="340">
+  </picture>
+</p>
+
 [English](README.md) | [Türkçe](README.tr.md) | **Deutsch**
 
 Eine Desktop-App und ein MCP-Server, um Logos mit dem KI-Modell zu entwerfen,
@@ -9,6 +16,8 @@ sich die Logos auf echten Oberflächen an, bevor Sie die Enddateien exportieren.
 Kein Bildmodell, kein API-Schlüssel, kein eigener Cloud-Dienst.
 
 ![Ein Konzept in Logo Studio: das Logo auf hellem Grund, in kleinen Größen, auf Visitenkarte und Kappe](docs/concept.png)
+
+Das Logo oben, das eigene Logo der App, wurde mit Logo Studio entworfen.
 
 ## Was es kann
 
@@ -47,9 +56,10 @@ Maskottchen, 3D oder malerische Illustrationen.
 
 ## Voraussetzungen
 
-- macOS (die Desktop-App nutzt die Webansicht des Systems über
-  [pywebview](https://pywebview.flowrl.com/); MCP-Server und Skripte laufen
-  auch unter Linux)
+- macOS oder Windows. Die Desktop-App nutzt die Webansicht des Systems über
+  [pywebview](https://pywebview.flowrl.com/). Die Windows-Unterstützung ist neu
+  und wurde noch nicht auf einem Windows-Rechner getestet; MCP-Server und
+  Skripte laufen auch unter Linux.
 - Python 3.9 oder neuer
 - Ein Chromium-basierter Browser (Chrome, Chromium, Brave, Edge) oder
   `rsvg-convert`, `resvg` bzw. `cairosvg` zum Rendern von Vorschauen und PNGs
@@ -65,10 +75,12 @@ cd logo-studio
 python3 scripts/install_desktop.py
 ```
 
-Das Installationsskript legt unter `~/Library/Application Support/LogoStudio/`
-eine eigene Python-Umgebung mit pywebview an und erstellt die App
-"Logo Studio" in `~/Applications`. Die App läuft aus dem geklonten Ordner;
-behalten Sie ihn.
+Das Installationsskript legt im Datenordner der App eine eigene
+Python-Umgebung (pywebview, fontTools) an und erstellt unter macOS die App
+"Logo Studio" in `~/Applications` bzw. unter Windows eine Verknüpfung
+"Logo Studio" auf dem Desktop und im Startmenü (dort mit
+`py scripts\install_desktop.py` ausführen). Die App läuft aus dem geklonten
+Ordner; behalten Sie ihn.
 
 Um es zusätzlich als Claude-Code-Skill zu nutzen, klonen Sie das Repository
 nach `~/.claude/skills/logo`.
@@ -183,6 +195,8 @@ unter `strings`; fehlende Schlüssel fallen auf Englisch zurück.
 - Die optionale Nutzungsanzeige liest die lokalen Sitzungsdateien von Claude
   Code, um Token zu zählen. Sie wird ausgeblendet, wenn es nichts anzuzeigen
   gibt.
+- Startet die App Claude Code, erhält es nur die Werkzeuge von `logo-studio`:
+  keine Shell, keine Dateiwerkzeuge, keine anderen MCP-Server.
 - "Ein anderer Kommandozeilen-Agent" führt den in den Einstellungen
   eingegebenen Befehl mit Ihren Benutzerrechten aus. Geben Sie nur Befehle ein,
   denen Sie vertrauen.

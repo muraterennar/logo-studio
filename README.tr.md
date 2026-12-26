@@ -1,5 +1,12 @@
 # Logo Studio
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo.svg" alt="Logo Studio" width="340">
+  </picture>
+</p>
+
 [English](README.md) | **Türkçe** | [Deutsch](README.de.md)
 
 Zaten kullandığınız yapay zekâ modeliyle logo tasarlamak için bir masaüstü
@@ -9,6 +16,8 @@ dosyaları almadan önce logoları gerçek yüzeylerde incelersiniz. Görsel mod
 yok, API anahtarı yok, kendine ait bir bulut servisi yok.
 
 ![Logo Studio'da bir konsept: açık zeminde logo, küçük boyutlar, kartvizit ve şapka](docs/concept.png)
+
+Yukarıdaki logo, uygulamanın kendi logosu, Logo Studio ile tasarlandı.
 
 ## Ne yapar
 
@@ -44,9 +53,10 @@ değildir.
 
 ## Gereksinimler
 
-- macOS (masaüstü uygulaması sistemin web görüntüleyicisini
-  [pywebview](https://pywebview.flowrl.com/) ile kullanır; MCP sunucusu ve
-  script'ler Linux'ta da çalışır)
+- macOS veya Windows. Masaüstü uygulaması sistemin web görüntüleyicisini
+  [pywebview](https://pywebview.flowrl.com/) ile kullanır. Windows desteği
+  yenidir ve henüz bir Windows makinesinde denenmemiştir; MCP sunucusu ve
+  script'ler Linux'ta da çalışır.
 - Python 3.9 veya üstü
 - Önizleme ve PNG üretimi için Chromium tabanlı bir tarayıcı (Chrome, Chromium,
   Brave, Edge) ya da `rsvg-convert`, `resvg` veya `cairosvg`
@@ -62,10 +72,11 @@ cd logo-studio
 python3 scripts/install_desktop.py
 ```
 
-Kurulum script'i `~/Library/Application Support/LogoStudio/` altında pywebview
-içeren özel bir Python ortamı ve `~/Applications` içinde "Logo Studio"
-uygulamasını oluşturur. Uygulama klonladığınız klasörden çalışır; o klasörü
-silmeyin.
+Kurulum script'i uygulamanın veri klasöründe özel bir Python ortamı (pywebview,
+fontTools) oluşturur; ardından macOS'ta `~/Applications` içinde "Logo Studio"
+uygulamasını, Windows'ta ise Masaüstünde ve Başlat menüsünde bir "Logo Studio"
+kısayolunu kurar (Windows'ta `py scripts\install_desktop.py` ile çalıştırın).
+Uygulama klonladığınız klasörden çalışır; o klasörü silmeyin.
 
 Claude Code skill'i olarak da kullanmak için repoyu `~/.claude/skills/logo`
 klasörüne klonlayın.
@@ -178,6 +189,8 @@ aynı anahtarlara sahip olduğunu denetler.
   gömülü görsel veya dış bağlantı kabul edilmez.
 - İsteğe bağlı kullanım paneli, token saymak için Claude Code'un yerel oturum
   dosyalarını okur. Gösterecek bir şey yoksa gizlenir.
+- Uygulama Claude Code'u başlattığında ona yalnızca `logo-studio` araçlarını
+  verir: kabuk, dosya araçları veya başka MCP sunucuları yoktur.
 - "Başka bir komut satırı ajanı", Ayarlar'a yazdığınız komutu sizin kullanıcı
   yetkilerinizle çalıştırır. Yalnızca güvendiğiniz komutları girin.
 

@@ -17,9 +17,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import i18n  # noqa: E402
+import paths  # noqa: E402
 
-OUT = Path(os.environ.get("LOGO_STUDIO_LIMITS") or
-           (Path.home() / "Library" / "Application Support" / "LogoStudio" / "limits.json"))
+OUT = Path(os.environ.get("LOGO_STUDIO_LIMITS") or (paths.data_dir() / "limits.json"))
 
 
 def main():

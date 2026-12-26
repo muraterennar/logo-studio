@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.1 - 2026-12-26
+
+- The app has its own logo, designed with Logo Studio itself, as its icon.
+- macOS: the app now appears under its own icon and name everywhere (Dock,
+  Mission Control, app switcher) instead of Python's.
+- Windows: installer that creates Desktop and Start menu shortcuts, app icon on
+  the window and taskbar, and application data in `%APPDATA%`. Not yet tested
+  on a Windows machine.
+- When the app starts Claude Code, it now gets the `logo-studio` tools and
+  nothing else.
+- Business-card mockup shows a full card layout with sample contact lines.
+- Stricter checks on SVG files and tool arguments; README in Turkish and German.
+
 ## 0.1.0 - 2026-12-26
 
 First public release.

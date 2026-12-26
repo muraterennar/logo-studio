@@ -13,9 +13,10 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import paths
+
 TRANSCRIPTS = Path.home() / ".claude" / "projects"
-LIMITS_FILE = Path(os.environ.get("LOGO_STUDIO_LIMITS") or
-                   (Path.home() / "Library" / "Application Support" / "LogoStudio" / "limits.json"))
+LIMITS_FILE = Path(os.environ.get("LOGO_STUDIO_LIMITS") or (paths.data_dir() / "limits.json"))
 WINDOW_DAYS = 30
 SLUG_IN_PATH = re.compile(r"(?<![A-Za-z0-9_-])logos/([a-z0-9][a-z0-9-]{0,60})")
 KEYS = (("input_tokens", "input"), ("cache_creation_input_tokens", "cache_write"),

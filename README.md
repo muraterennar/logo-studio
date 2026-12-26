@@ -1,5 +1,12 @@
 # Logo Studio
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo.svg" alt="Logo Studio" width="340">
+  </picture>
+</p>
+
 **English** | [Türkçe](README.tr.md) | [Deutsch](README.de.md)
 
 A desktop app and an MCP server for designing logos with the AI model you
@@ -8,6 +15,8 @@ checks its own renders, and you review them on real surfaces before exporting
 the final files. No image model, no API key, no cloud service of its own.
 
 ![A concept in Logo Studio: the logo on a light stage, at small sizes, on a business card and on a cap](docs/concept.png)
+
+The app's own logo above was designed with Logo Studio.
 
 ## What it does
 
@@ -43,9 +52,10 @@ and wordmark logos. It does not suit mascots, 3D or painterly illustration.
 
 ## Requirements
 
-- macOS (the desktop app uses the system web view through
-  [pywebview](https://pywebview.flowrl.com/); the MCP server and scripts also
-  run on Linux)
+- macOS or Windows. The desktop app uses the system web view through
+  [pywebview](https://pywebview.flowrl.com/). Windows support is new and has
+  not been tested on a Windows machine yet; the MCP server and scripts also run
+  on Linux.
 - Python 3.9 or newer
 - A Chromium-family browser (Chrome, Chromium, Brave, Edge), or `rsvg-convert`,
   `resvg` or `cairosvg`, for rendering previews and PNGs
@@ -61,9 +71,11 @@ cd logo-studio
 python3 scripts/install_desktop.py
 ```
 
-The installer creates a private Python environment with pywebview in
-`~/Library/Application Support/LogoStudio/` and a "Logo Studio" app in
-`~/Applications`. The app runs from the folder you cloned, so keep it.
+The installer creates a private Python environment (pywebview, fontTools) in
+the app's data folder, and then a "Logo Studio" app in `~/Applications` on
+macOS, or a "Logo Studio" shortcut on the Desktop and in the Start menu on
+Windows (run it there as `py scripts\install_desktop.py`). The app runs from
+the folder you cloned, so keep it.
 
 To use it as a Claude Code skill as well, clone it to `~/.claude/skills/logo`.
 
@@ -109,7 +121,7 @@ args = ["/path/to/logo-studio/scripts/mcp_server.py"]
      Logo Studio is enough. (An MCP server cannot wake an app up by itself,
      which is why the app has to be listening.)
    - **Claude Code, started from here.** The button runs Claude Code in the
-     background, limited to the `logo-studio` tools.
+     background with the `logo-studio` tools only.
    - **Another command-line agent.** The button runs a command you enter.
 
    You can also just ask a connected app in plain words: *"Do the pending work
@@ -174,6 +186,8 @@ to English. `python3 tests/smoke.py` checks that the blocks have the same keys.
   handlers, embedded images or external references.
 - The optional usage panel reads Claude Code's local session files to count
   tokens. It is hidden when there is nothing to show.
+- When the app starts Claude Code, it gives it the `logo-studio` tools and
+  nothing else: no shell, no file tools, no other MCP servers.
 - "Another command-line agent" runs the command you type in Settings with your
   user's permissions. Only enter commands you trust.
 

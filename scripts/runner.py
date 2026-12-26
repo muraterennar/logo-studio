@@ -18,6 +18,7 @@ import os
 import shlex
 import shutil
 import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -203,8 +204,16 @@ def start(project, slug, model=""):
             claude = find_claude()
             if not claude:
                 raise RunError("err.no_claude")
+            # Claude Code gets the logo tools and nothing else: no shell, no file tools, no other
+            # MCP servers, whatever the user's own settings allow. The server is passed in here, so
+            # it works even when it was never registered with Claude Code.
+            server = {"mcpServers": {MCP_NAME: {"command": sys.executable if sys.platform == "win32"
+                                                else "/usr/bin/python3" if os.path.exists("/usr/bin/python3")
+                                                else "python3",
+                                                "args": [str(Path(__file__).with_name("mcp_server.py"))]}}}
             cmd = [claude, "-p", prompt, "--output-format", "stream-json", "--verbose",
-                   "--allowedTools", "mcp__%s" % MCP_NAME]
+                   "--tools", "", "--mcp-config", json.dumps(server), "--strict-mcp-config",
+                   "--permission-mode", "dontAsk", "--allowedTools", "mcp__%s" % MCP_NAME]
             if MODELS.get(model):
                 cmd += ["--model", MODELS[model]]
             extra_path.insert(0, str(Path(claude).parent))

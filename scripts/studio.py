@@ -28,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import preview  # noqa: E402  (file naming rules and <title>/<desc> reading)
 import i18n  # noqa: E402
+import paths  # noqa: E402
 import usage  # noqa: E402
 import runner  # noqa: E402
 
@@ -71,7 +72,7 @@ def mtime(path):
         return 0.0
 
 
-LISTENERS = Path.home() / "Library" / "Application Support" / "LogoStudio" / "listeners"
+LISTENERS = paths.data_dir() / "listeners"
 
 
 def listeners():
@@ -384,9 +385,16 @@ MCP_SERVER = HERE / "mcp_server.py"
 _mcp_tools = {"at": 0.0, "tools": [], "error": ""}
 
 
+def client_python():
+    """The Python an AI app should start the MCP server with: one that is always there."""
+    if sys.platform == "win32":
+        return str(paths.app_python()) if paths.app_python().exists() else sys.executable
+    return "/usr/bin/python3" if Path("/usr/bin/python3").exists() else "python3"
+
+
 def mcp_probe():
     """Start the MCP server the way a client would and ask it for its tools."""
-    py = "/usr/bin/python3" if Path("/usr/bin/python3").exists() else sys.executable
+    py = client_python()
     reqs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize",
              "params": {"protocolVersion": "2025-06-18", "capabilities": {},
                         "clientInfo": {"name": "logo-studio-check", "version": "1"}}},
@@ -413,7 +421,7 @@ def boot():
 
 
 def mcp_info(fresh=False):
-    py = "/usr/bin/python3" if Path("/usr/bin/python3").exists() else "python3"
+    py = client_python()
     registered = False
     try:
         cfg = json.loads((Path.home() / ".claude.json").read_text(encoding="utf-8"))
@@ -426,8 +434,9 @@ def mcp_info(fresh=False):
             "add_command": "claude mcp add --scope user %s -- %s %s" % (MCP_NAME, py, MCP_SERVER),
             "remove_command": "claude mcp remove %s -s user" % MCP_NAME,
             "config": json.dumps(snippet, indent=2),
-            "codex": '[mcp_servers.%s]\ncommand = "%s"\nargs = ["%s"]' % (MCP_NAME, py, MCP_SERVER),
-            "desktop_config": str(Path.home() / "Library/Application Support/Claude/claude_desktop_config.json"),
+            "codex": "[mcp_servers.%s]\ncommand = %s\nargs = [%s]" % (MCP_NAME, json.dumps(py), json.dumps(str(MCP_SERVER))),
+            "desktop_config": str((Path(os.environ.get("APPDATA", "")) / "Claude" if sys.platform == "win32" else
+                                   Path.home() / "Library/Application Support/Claude") / "claude_desktop_config.json"),
             "tools": probe["tools"], "error": probe["error"], "checked": probe["at"],
             "claude_found": bool(runner.find_claude())}
 
@@ -436,7 +445,7 @@ def mcp_connect():
     claude = runner.find_claude()
     if not claude:
         raise RuntimeError(i18n.t("err.no_claude"))
-    py = "/usr/bin/python3" if Path("/usr/bin/python3").exists() else "python3"
+    py = client_python()
     env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE", "ANTHROPIC"))}
     r = subprocess.run([claude, "mcp", "add", "--scope", "user", MCP_NAME, "--", py, str(MCP_SERVER)],
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60, env=env, cwd=str(Path.home()))
