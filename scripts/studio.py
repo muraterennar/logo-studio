@@ -15,6 +15,7 @@ import mimetypes
 import os
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import threading
@@ -120,6 +121,20 @@ def live_request(project):
             pass
         return None
     return req
+
+
+def trash_project(project):
+    """Move a project folder to the Trash and return where it went. Nothing is erased."""
+    project = Path(project)
+    if project.is_symlink() or project.resolve().parent != ROOT.resolve():
+        raise ValueError("not a project folder")
+    bin_dir = paths.trash_dir(ROOT)
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    target = bin_dir / ("logo-studio-%s" % project.name)
+    if target.exists():                      # an earlier project of the same name is already there
+        target = bin_dir / ("logo-studio-%s-%s" % (project.name, time.strftime("%Y%m%d-%H%M%S")))
+    shutil.move(str(project), str(target))
+    return target
 
 
 def concept_files(project):
@@ -355,6 +370,15 @@ class Handler(BaseHTTPRequestHandler):
                       "general": str(body.get("general") or "")[:2000], "updated": now}
                 write_json(p / "feedback.json", fb)
                 return self.send(200, {"ok": True})
+            if parts[3] == "delete":
+                job = runner.get(p.name)
+                if job and job["state"] == "running":
+                    return self.fail(409, i18n.t("err.delete_running"))
+                try:
+                    where = trash_project(p)
+                except (OSError, ValueError) as e:
+                    return self.fail(500, str(e))
+                return self.send(200, {"ok": True, "where": str(where)})
             if parts[3] == "run" and runner.engine() == "mcp":
                 write_json(p / ".request.json", {"at": time.time()})    # a listening AI app picks this up
                 return self.send(200, {"requested": True})

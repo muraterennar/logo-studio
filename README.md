@@ -128,6 +128,8 @@ args = ["/path/to/logo-studio/scripts/mcp_server.py"]
    in Logo Studio."*
 3. Review the concepts, pick a favorite, write notes, and ask for a new round
    or for the final files. They land in `~/logos/<project>/final/`.
+4. A project you no longer need can be deleted from its page. It is moved to
+   the Trash, not erased.
 
 ![The brief form](docs/brief.png)
 

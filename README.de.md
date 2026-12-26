@@ -136,6 +136,8 @@ args = ["/path/to/logo-studio/scripts/mcp_server.py"]
    ausstehende Arbeit in Logo Studio."*
 3. Konzepte prüfen, Favorit wählen, Notizen schreiben und eine neue Runde oder
    die Enddateien anfordern. Sie landen in `~/logos/<projekt>/final/`.
+4. Ein nicht mehr benötigtes Projekt lässt sich auf seiner Seite löschen. Es
+   wird in den Papierkorb gelegt, nicht endgültig gelöscht.
 
 ![Das Briefing-Formular](docs/brief.png)
 

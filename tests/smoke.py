@@ -77,6 +77,17 @@ def main():
         check(not err and json.loads(text)["state"] == "concepts", "the project reports its state")
         proc.stdin.close()
         proc.wait(timeout=10)
+
+        os.environ["LOGO_STUDIO_TRASH"] = str(Path(tmp) / "bin")
+        studio.ROOT = Path(tmp)
+        gone = studio.trash_project(Path(tmp) / "acme-coffee")
+        check(not (Path(tmp) / "acme-coffee").exists() and (gone / "brief.json").exists(),
+              "deleting a project moves it to the trash, files intact")
+        try:
+            studio.trash_project(Path(tmp))
+            check(False, "a folder that is not a project cannot be deleted")
+        except ValueError:
+            check(True, "a folder that is not a project cannot be deleted")
     print("all good")
 
 

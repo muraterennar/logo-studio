@@ -25,6 +25,16 @@ def app_python():
     return venv / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
 
 
+def trash_dir(projects_root):
+    """Where a deleted project goes, so that deleting is never final: the user's Trash on macOS,
+    otherwise a hidden .trash folder next to the projects."""
+    if os.environ.get("LOGO_STUDIO_TRASH"):
+        return Path(os.environ["LOGO_STUDIO_TRASH"])
+    if sys.platform == "darwin":
+        return Path.home() / ".Trash"
+    return Path(projects_root) / ".trash"
+
+
 ICON_SVG = REPO / "studio" / "icon.svg"     # the app icon: the mark on its tile
 ICON_PNG = REPO / "studio" / "icon.png"     # same, 512 px (Linux windows, fallbacks)
 ICON_ICO = REPO / "studio" / "icon.ico"     # same, for Windows windows and shortcuts

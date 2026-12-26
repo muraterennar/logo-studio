@@ -131,6 +131,8 @@ args = ["/path/to/logo-studio/scripts/mcp_server.py"]
    bekleyen işi yap."*
 3. Konseptleri inceleyin, favori seçin, not yazın ve yeni tur ya da final
    dosyaları isteyin. Dosyalar `~/logos/<proje>/final/` klasörüne gelir.
+4. Artık gerekmeyen bir projeyi kendi sayfasından silebilirsiniz. Proje
+   kalıcı olarak silinmez, Çöp Sepeti'ne taşınır.
 
 ![Brief formu](docs/brief.png)
 

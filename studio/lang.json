@@ -295,7 +295,12 @@
    "mock.card_role": "Creative Director",
    "mock.card_phone": "+1 555 010 0199",
    "mock.card_email": "hello@{slug}.com",
-   "mock.card_web": "www.{slug}.com"
+   "mock.card_web": "www.{slug}.com",
+   "del.button": "Delete project",
+   "del.confirm": "Move “{name}” and all of its files to the Trash?",
+   "del.yes": "Move to Trash",
+   "del.no": "Cancel",
+   "err.delete_running": "Stop the running generation before deleting this project."
   },
   "tr": {
    "nav.new": "+ Yeni logo",
@@ -586,7 +591,12 @@
    "mock.card_role": "Kreatif Direktör",
    "mock.card_phone": "+90 212 555 01 99",
    "mock.card_email": "merhaba@{slug}.com",
-   "mock.card_web": "www.{slug}.com"
+   "mock.card_web": "www.{slug}.com",
+   "del.button": "Projeyi sil",
+   "del.confirm": "“{name}” ve tüm dosyaları Çöp Sepeti'ne taşınsın mı?",
+   "del.yes": "Çöp Sepeti'ne taşı",
+   "del.no": "Vazgeç",
+   "err.delete_running": "Bu projeyi silmeden önce süren üretimi durdurun."
   },
   "de": {
    "nav.new": "+ Neues Logo",
@@ -877,7 +887,12 @@
    "mock.card_role": "Kreativdirektion",
    "mock.card_phone": "+49 30 555 01 99",
    "mock.card_email": "hallo@{slug}.de",
-   "mock.card_web": "www.{slug}.de"
+   "mock.card_web": "www.{slug}.de",
+   "del.button": "Projekt löschen",
+   "del.confirm": "„{name}“ mit allen Dateien in den Papierkorb legen?",
+   "del.yes": "In den Papierkorb",
+   "del.no": "Abbrechen",
+   "err.delete_running": "Stoppen Sie die laufende Erstellung, bevor Sie dieses Projekt löschen."
   }
  }
 }

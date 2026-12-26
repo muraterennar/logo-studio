@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 - 2026-12-26
+
+- Projects can be deleted from their page. A deleted project is moved to the
+  Trash (macOS) or to a hidden `.trash` folder next to the projects, never
+  erased; a project with a generation in progress cannot be deleted.
+
 ## 0.1.1 - 2026-12-26
 
 - The app has its own logo, designed with Logo Studio itself, as its icon.

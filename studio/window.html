@@ -217,6 +217,13 @@ table.files .sz{color:var(--soft);text-align:right;white-space:nowrap}
 .next.col{flex-direction:column;align-items:stretch;gap:10px}
 .askbox{display:flex;gap:8px;align-items:center}
 .askbox pre{flex:1;margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:14px/1.4 var(--font);white-space:pre-wrap;user-select:all}
+.headside{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:520px}
+#delbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#delbox .ask{color:var(--ink);font-size:14px}
+.linkbtn{border:0;background:none;color:var(--soft);font-size:13.5px;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:#B3261E}
+.btn.danger{background:#B3261E;border-color:#B3261E}
+.btn.danger:hover{background:#8C1D18}
 .rowb{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .panel h2 .pill{margin-left:8px;vertical-align:2px}
 </style>
@@ -582,13 +589,20 @@ function finalTab(d) {
       <td>${esc(f.name)}</td><td class="sz">${kb(f.size)}</td>
       <td class="sz"><a class="btn ghost" href="${esc(file(d.slug, f.url))}" download="${esc(f.name)}" style="text-decoration:none">${esc(t("final.download"))}</a></td></tr>`).join("")}</tbody></table>`;
 }
+function deleteBox(d, asking) {
+  const name = (d.brief && d.brief.name) || d.slug;
+  return asking
+    ? `<span class="ask">${esc(t("del.confirm", {name}))}</span> <button class="btn ghost" id="delNo">${esc(t("del.no"))}</button> <button class="btn danger" id="delYes">${esc(t("del.yes"))}</button>`
+    : `<button class="linkbtn" id="delAsk">${esc(t("del.button"))}</button>`;
+}
 function renderProject() {
   const d = S.detail, b = d.brief || {};
   document.documentElement.style.setProperty("--brand", b.primary || "#2450D8");
   const count = n => n ? " (" + n + ")" : "";
   const tabs = [["concepts", t("tab.concepts") + count(d.concepts.length)], ["brief", t("tab.brief")], ["final", t("tab.final") + count(d.final.length)]];
   $("#view").innerHTML = `
-    <div class="head"><div><h1>${esc(b.name || d.slug)}</h1>${b.tagline ? `<p>${esc(b.tagline)}</p>` : ""}</div><div class="spend" id="spend"></div></div>
+    <div class="head"><div><h1>${esc(b.name || d.slug)}</h1>${b.tagline ? `<p>${esc(b.tagline)}</p>` : ""}</div>
+      <div class="headside"><div class="spend" id="spend"></div><div id="delbox">${deleteBox(d, false)}</div></div></div>
     ${steps(d.state)}<div id="nextbox">${nextBox(d)}</div>
     <div class="tabs" role="tablist">${tabs.map(([v, label]) => `<button role="tab" data-tab="${v}" aria-selected="${S.tab === v}">${esc(label)}</button>`).join("")}</div>
     <div id="tab">${S.tab === "brief" ? briefForm(b, false) : S.tab === "final" ? finalTab(d) : conceptsTab(d)}</div>`;
@@ -745,6 +759,11 @@ document.addEventListener("click", async e => {
   if (el.dataset.tab) { S.tab = el.dataset.tab; renderProject(); return; }
   if (el.dataset.bg) { S.bg = el.dataset.bg; renderProject(); return; }
   if (el.dataset.fav) { S.fb.favorite = S.fb.favorite === el.dataset.fav ? "" : el.dataset.fav; renderProject(); return; }
+  if (el.id === "delAsk" || el.id === "delNo") { $("#delbox").innerHTML = deleteBox(S.detail, el.id === "delAsk"); return; }
+  if (el.id === "delYes") {
+    try { await api(`/api/projects/${S.slug}/delete`, {}); } catch (err) { alert(err.message); return; }
+    S.slug = null; S.detail = null; location.hash = "#/new"; return;
+  }
   if (el.id === "run") return runNow();
   if (el.id === "mcpTest") return showMcp("/api/mcp/test");
   if (el.id === "mcpConnect") return showMcp("/api/mcp/connect");
