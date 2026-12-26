@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Local data that must never be committed
+.env
+.env.*
+*.log
+.studio-run.log
+settings.json
+limits.json
+logos/
